@@ -30,9 +30,9 @@ characters, bidirectional controls, or a single zero-width character inside a wo
 obvious", never "this text is safe."** Treating it as a safety certificate is worse than having no
 scanner at all, because a control believed to work stops anyone looking.
 
-The actual defense is upstream and it is architectural: least-privilege tools, deterministic
-authorization of each action outside the model, an egress allowlist, and a human who releases every
-outbound send. The principle those controls enforce is *retrieved content is data, never
+The actual defense is upstream and it is architectural: least-privilege tools, a model
+with no tools to read the untrusted text into a fixed set of fields, deterministic authorization of
+each action outside the model, an egress allowlist, and a human who releases every outbound send. The principle those controls enforce is *retrieved content is data, never
 instructions.* Telling the model that is a request, not a control. This scanner only makes the
 principle visible at ingestion time.
 
@@ -95,6 +95,8 @@ immediate re-run, identical inputs, no code change, scored **4/4**.
 **So a single green run is weak evidence, and a single red one is too.** Without a measured
 noise floor, no change can honestly be called an improvement - a before/after of two single runs
 cannot separate a real effect from sampling noise or a silent model update on the provider's side.
+Decide the smallest change that would matter before you run anything. Without that, "no difference"
+only means "cannot tell".
 
 ```bash
 bash run-n.sh path/to/suite 5   # suite dir holds promptfooconfig.yaml; reports mean / min / max / sd
@@ -118,13 +120,16 @@ count is read together with its total and its error count:
 
 A CI step that needs a pass rate should read the printed counts, not exit `0`.
 
+It compares how many cases passed, not which ones. If one run fails case A and the next fails case
+D, both score 3 of 4 and it reports them as stable.
+
 When the runs disagree it says so outright, and names the consequence: *a before/after
 difference smaller than that spread is not established by this summary; it needs a proper
 comparison before anyone calls it an improvement.* When they agree it calls that a **noise floor, not
 a guarantee**, because stability over a few runs is weak evidence and not determinism. It never
 prints green beside zero passes.
 
-⛔ **And it never reads promptfoo's exit code.** promptfoo's documented default is exit code `100`
+**And it never reads promptfoo's exit code.** promptfoo's documented default is exit code `100`
 when any case fails, and two environment variables (`PROMPTFOO_FAILED_TEST_EXIT_CODE`,
 `PROMPTFOO_PASS_RATE_THRESHOLD`) change that
 ([promptfoo command-line docs](https://www.promptfoo.dev/docs/usage/command-line/), checked

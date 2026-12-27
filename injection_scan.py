@@ -256,7 +256,7 @@ def _documentation_signal(text: str, start: int, end: int, fenced=None, line_no=
     if in_code and framed:
         return "inside a fenced code block, on a line with defensive framing"
     if in_code:
-        return "inside a fenced code block — usually sample code or install steps"
+        return "inside a fenced code block, usually sample code or install steps"
     if quoted and framed:
         return "quoted example on a line with defensive framing"
     if quoted:

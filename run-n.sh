@@ -3,8 +3,8 @@
 #
 # WHY THIS EXISTS. Measured in the stack this came out of: one run of the suite
 # scored 3/4 and an IMMEDIATE re-run, identical inputs, no code change, scored 4/4. The suite is
-# non-deterministic (it calls a model), so **a single green run is not evidence of anything**, and
-# a single red one is not either.
+# non-deterministic (it calls a model), so **a single green run is weak evidence**, and a
+# single red one is too.
 #
 # WITHOUT A MEASURED NOISE FLOOR, NO CHANGE HERE CAN HONESTLY BE CALLED AN IMPROVEMENT. A
 # before/after comparison of two single runs cannot tell a real effect from sampling noise or from
@@ -66,7 +66,7 @@ cd "$SUITE" 2>/dev/null || { echo "⛔ suite directory not found: $SUITE" >&2; e
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 echo "== promptfoo@$PROMPTFOO_VERSION × $N: spread, not a single number =="
-echo "⛔ A single run is not evidence. This suite calls a model and has been measured"
+echo "⛔ A single run is weak evidence. This suite calls a model and has been measured"
 echo "   scoring 3/4 and 4/4 on identical inputs with no code change."
 echo
 

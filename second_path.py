@@ -100,17 +100,17 @@ def compare(label, a, b, *, name_a="path A", name_b="path B", expected=(), limit
             detail = (f"{len(sa)} and {len(sb)}, agreeing after {len(used)} adjudicated "
                       f"difference(s): {_fmt(used)}")
         else:
-            detail = f"{len(sa)} == {len(sb)} — {name_a} and {name_b} agree"
+            detail = f"{len(sa)} == {len(sb)}: {name_a} and {name_b} agree"
     else:
-        parts = [f"{len(sa)} vs {len(sb)} — {name_a} and {name_b} DISAGREE"]
+        parts = [f"{len(sa)} vs {len(sb)}: {name_a} and {name_b} DISAGREE"]
         if only_a:
             parts.append(f"  only in {name_a} ({len(only_a)}): {_fmt(only_a)}")
         if only_b:
             parts.append(f"  only in {name_b} ({len(only_b)}): {_fmt(only_b)}")
         if used:
             parts.append(f"  excluded as adjudicated ({len(used)}): {_fmt(used)}")
-        parts.append("  ⛔ Neither side is assumed correct. Decide which is right and fix that one "
-                     "— or add it to `expected`, with a reason, if the difference is deliberate.")
+        parts.append("  ⛔ Neither side is assumed correct. Decide which is right and fix that one, "
+                     "or add it to `expected`, with a reason, if the difference is deliberate.")
         detail = "\n".join(parts)
 
     return Result(label=label, agree=agree, only_a=only_a, only_b=only_b,

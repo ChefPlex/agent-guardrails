@@ -134,7 +134,8 @@ def summarise(raw):
     code = OK
     if lo != hi and len(totals) == 1:
         lines.append(f"  🔴 THE SUITE DISAGREED WITH ITSELF: {lo} to {hi} on identical inputs.")
-        lines.append("     ⛔ Any before/after claim smaller than that spread is noise, not a result.")
+        lines.append("     ⛔ A before/after difference smaller than that spread is not established by "
+                     "this summary; it needs a proper comparison before anyone calls it an improvement.")
         code = DISAGREED
     elif not problems and lo == 0:
         lines.append(f"  🔴 stable at 0 of {totals[0]} across {len(runs)} run(s): EVERY CASE FAILED "
